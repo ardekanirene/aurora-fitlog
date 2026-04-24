@@ -1,0 +1,29 @@
+I can see the issue — the “Branch to deploy” dropdown says “Fill out this fi…” which means it’s required but your GitHub repo doesn’t have any files yet so no branch exists.
+Do this in order:
+1. First go to GitHub and add your files. In your aurora-fitlog repo:
+	•	Click Add file → Create new file
+	•	Name it index.html
+	•	Paste the full code → Commit
+Then add a second file:
+	•	Name it netlify.toml
+	•	Paste exactly this:
+
+[build]
+  publish = "."
+
+
+	•	Commit
+Then add a third file:
+	•	Name it _redirects
+	•	Paste exactly this:
+
+/* /index.html 200
+
+
+	•	Commit
+2. Then come back to this Netlify screen:
+	•	The Branch dropdown will now show main — select it
+	•	Base directory — leave completely empty
+	•	Build command — leave completely empty
+	•	Scroll down and hit Deploy
+That’s it. Once connected, every time I give you updated code you just go to GitHub, click index.html, hit the ✏️ pencil, select all, paste, commit — Netlify auto-deploys in about 30 seconds.​​​​​​​​​​​​​​​​
